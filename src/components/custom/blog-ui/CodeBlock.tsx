@@ -24,13 +24,12 @@ const CodeBlock: React.FC<CodeBlockProps> = ({ content, className = '', language
     <div className={`${className} relative`}>
       <CopyButton
         buttonConfig={{
-          variant: 'default',
+          variant: 'secondary',
           size: 'icon'
         }}
         className="absolute top-4 right-4"
-        textToCopy={content?.props?.children}
       />
-      {highlightedCode ?? <pre className="p-3 rounded-md border-gray-300">{content?.props?.children}</pre>}
+      {highlightedCode ?? <pre className="p-3 rounded-md text-sm border-gray-300">{content?.props?.children}</pre>}
     </div>
   )
 }

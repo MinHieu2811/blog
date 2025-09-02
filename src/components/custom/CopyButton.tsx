@@ -23,7 +23,7 @@ const CopyButton = ({ className = '', textToCopy, buttonConfig = {} }: CopyButto
   }
 
   return (
-    <Button className={`${className}`} variant="outline" onClick={handleCopy} {...buttonConfig}>
+    <Button className={`${className}`} variant="secondary" onClick={handleCopy} {...buttonConfig}>
       <AnimatePresence initial={false} mode="wait">
         {copied ? (
           <motion.div

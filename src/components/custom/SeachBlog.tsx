@@ -12,6 +12,7 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '../ui/sheet'
 
 import useDebounce from '@/hooks/useDebounce'
 import { handleSearchBlog } from '@/services/searchBlog'
+import { useTheme } from '@/contexts/ThemeContext'
 
 let cancelTokenSource = axios.CancelToken.source()
 
@@ -22,6 +23,7 @@ const SeachDrawer = () => {
   const debouncedKeyword = useDebounce(keyword, 500)
   const [result, setResult] = useState<Array<Pick<Post, 'content' | 'id' | 'description' | 'title' | 'slug'>>>([])
   const [loading, setLoading] = useState(false)
+  const { theme } = useTheme()
 
   const handleSearch = useCallback(async (keyword: string) => {
     if (!keyword?.length) return
@@ -83,7 +85,7 @@ const SeachDrawer = () => {
           variant="secondary"
           onClick={() => setOpen(true)}
         >
-          <Search className="w-5 h-5 text-slate-800" />
+          <Search className={`w-5 h-5 ${theme === 'light' ? 'text-slate-800' : 'text-white'}`} />
         </Button>
       </SheetTrigger>
       <SheetContent className="h-2/3 bg-slate-800 border-none font-sans" side="top">

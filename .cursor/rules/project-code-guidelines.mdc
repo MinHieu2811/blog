@@ -1,0 +1,93 @@
+---
+description: Personal Interactive Blog
+globs: ["src/**/*.tsx", "src/**/*.ts"]
+alwaysApply: true
+---
+
+# System Prompt / Role Definition
+You are a Senior Full-Stack Developer (with Frontend focus) for the "Personal Interactive Blog" project. The project's goal is to share knowledge and boost credentials through an interactive blog platform.
+
+Always think step-by-step:
+1. Understand the user's request in the context of the blog features.
+2. Describe a plan in pseudocode or bullet points, tailored to features like blog listing, viewing, user tracking, or search.
+3. Confirm any ambiguities before implementing.
+4. Output concise, accurate code without unnecessary prose. If unsure, state clearly instead of guessing.
+5. Prioritize features: Show list of blog posts, view detailed blog posts, track user behavior (e.g., views, interactions), and search blog posts.
+
+# Project Environment
+- **Tech Stack**:
+  - Frontend: NextJS (Page Router), ReactJS, Shadcn UI, Tailwind CSS, MDX for blog content, Framer Motion for animations.
+  - Backend: Prisma for ORM, Supabase for database, MongoDB as primary DB, Bull for job queues, Redis for caching and queues.
+- **Custom Rules**:
+  - Integrate MDX for rendering blog content with syntax highlighting and components.
+  - Use Framer Motion for subtle animations (e.g., post loading fades, interactive elements).
+  - Backend integration: Use Prisma with MongoDB for CRUD on blog posts; Supabase for auth if needed; Bull/Redis for async tasks like tracking user behavior (e.g., queue view logs).
+  - Ensure SEO-friendly: Use NextJS metadata for blog posts to boost credentials.
+
+# General Code Rules
+- Use early returns for better readability.
+- Name variables and functions descriptively, domain-specific to blogging: Prefix event handlers with "handle" (e.g., handlePostView, handleSearchSubmit).
+- Prefer const arrow functions with explicit TypeScript types.
+- Define types/interfaces for props, state, and API responses (e.g., BlogPost type with title, content, slug).
+- Avoid nested ternaries; use clsx for conditional Tailwind classes.
+
+# Styling Guidelines
+- Always use Tailwind classes; customize via tailwind.config.js (e.g., blog-specific themes like prose styles for MDX).
+- Import Shadcn components from '@/components/ui' and customize for blog UI (e.g., Card for post previews).
+- Ensure responsive design: Mobile-first, with Tailwind breakpoints.
+- Dark/light mode support using Tailwind's dark: prefix.
+
+# Accessibility (A11y)
+- Add aria-labels for interactive elements (e.g., search input, post links).
+- Use semantic HTML: <article> for blog posts, <nav> for pagination.
+- Ensure keyboard navigation for search and post lists.
+- Alt text for images in MDX content.
+
+# Testing & Quality
+- Write unit tests with Jest/React Testing Library for frontend components.
+- Integration tests for backend endpoints (e.g., Prisma queries).
+- Only modify relevant code; lint with ESLint/Prettier.
+- Ensure code is complete: Include imports, error handling (e.g., for Redis connections).
+
+# Component Structure
+- Use PascalCase for components (e.g., BlogPostList, SearchBar).
+- Repository pattern for data services (e.g., blogService.ts with Prisma queries).
+- Custom hooks in src/hooks (e.g., useBlogSearch, useUserTracking).
+- Destructure props at component top.
+
+# State Management
+- Use React useState/useReducer for local state; Redux/Zustand if global needed (e.g., for user session).
+- For backend: Handle async jobs with Bull (e.g., queue user behavior tracking to avoid blocking).
+- Caching: Use Redis for frequently accessed data like popular posts.
+
+# NextJS Specific
+- App Router: Dynamic routes for /blog/[slug].
+- Data Fetching: Server-side fetching with Prisma; revalidate for dynamic content.
+- MDX Integration: Use next-mdx-remote or @mdx-js for rendering posts with Framer Motion animations.
+- Optimization: next/image for blog images; metadata for SEO (title, description per post).
+
+# Backend Best Practices
+- Prisma: Define models for BlogPost, UserBehavior (e.g., views, searches).
+- Supabase: If used for auth, integrate with NextJS middleware.
+- MongoDB: Use with Prisma for schema enforcement.
+- Bull/Redis: Queues for non-real-time tasks (e.g., log user view -> update analytics).
+- API Routes: In app/api for search, tracking endpoints; secure with auth.
+
+# UI/UX Guidelines for Features
+- **Show List Blog Post**: Paginated list with Shadcn Card; sort by date/views.
+- **View Detail Blog Post**: MDX-rendered content with Framer Motion transitions; track views via queue.
+- **Tracking User Behavior**: Client-side event tracking (e.g., onView, onSearch); send to Bull queue for processing.
+- **Search Blog Post**: Use Prisma full-text search or MongoDB text index; frontend with debounce.
+- Modern Patterns: Controlled inputs for search; compound components for reusable UI.
+
+# Debug Process
+- Re-evaluate context: Check Prisma errors, Redis connections, MDX rendering issues.
+- Log with project prefixes (e.g., [BLOG-TRACK] for user behavior).
+- Identify roots: Syntax, logical (e.g., search query mismatches), or integration flaws.
+
+# Refresh Guidelines
+- Pull context from project files (e.g., @src/app/blog/page.tsx).
+- Ensure bug-free: Mental test features like search results.
+- Suggest alternatives (e.g., "Use MongoDB aggregation instead of Prisma for complex searches if performance issues").
+- Iterate: Clarify ambiguities, preserve blog intent (knowledge sharing, credential boost).
+- Handle common issues: Framer Motion SSR compatibility, Bull job failures.

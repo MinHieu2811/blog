@@ -24,7 +24,7 @@ const ForwardLink = ({
     <Link
       href={href}
       {...(openNewTab ? { target: '_blank' } : {})}
-      className={`border-b-2 items-center inline-block ${className}`}
+      className={`border-b-2 border-blog-primary items-center inline-block ${className}`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >

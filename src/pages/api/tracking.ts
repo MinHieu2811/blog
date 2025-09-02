@@ -2,6 +2,7 @@ import { NextApiRequest, NextApiResponse } from 'next'
 import Queue from 'bull'
 
 // Create a simple queue instance for adding jobs
+console.log('process.env.REDIS_ENDPOINT', process.env.REDIS_ENDPOINT)
 const trackingQueue = new Queue('tracking-queue', {
   redis: process.env.REDIS_ENDPOINT || 'redis://127.0.0.1:6379',
   defaultJobOptions: {
@@ -46,11 +47,14 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     console.log('✅ Added job to queue successfully')
     res.status(200).json({ message: 'OK' })
   } catch (error) {
-    console.error('❌ Failed to add job to queue:', error)
+    console.error('❌ Failed to add job to queue:', eventName, error)
 
     res.status(500).json({
       message: 'Internal server error',
-      error: error instanceof Error ? error.message : 'Unknown error'
+      error: error instanceof Error ? error.message : 'Unknown error',
+      eventName,
+      slug,
+      sessionId
     })
   }
 }

@@ -2,13 +2,16 @@ import { AlignJustify } from 'lucide-react'
 import React from 'react'
 
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTrigger } from '@/components/ui/sheet'
+import ThemeToggle from './ThemeToggle'
 
 const HeaderMobile = () => {
   return (
     <div className="container py-2 px-2 flex justify-between items-center md:hidden">
       <div className="logo">LOGO</div>
 
-      <Sheet>
+      <div className="flex items-center gap-2">
+        <ThemeToggle size="sm" />
+        <Sheet>
         <SheetTrigger>
           <AlignJustify />
         </SheetTrigger>
@@ -20,7 +23,8 @@ const HeaderMobile = () => {
             </SheetDescription>
           </SheetHeader>
         </SheetContent>
-      </Sheet>
+        </Sheet>
+      </div>
     </div>
   )
 }

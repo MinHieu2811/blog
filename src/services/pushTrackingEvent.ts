@@ -7,7 +7,6 @@ export interface TrackingEventData {
   data?: Record<string, any>
 }
 
-// In-memory queue để batch requests
 let eventQueue: TrackingEventData[] = []
 let isProcessing = false
 
@@ -20,14 +19,12 @@ const processQueue = async () => {
   eventQueue = []
 
   try {
-    // Batch process events
     await Promise.allSettled(eventsToProcess.map((event) => sendSingleEvent(event)))
   } catch (error) {
     console.error('Failed to process event queue:', error)
   } finally {
     isProcessing = false
 
-    // Process remaining events if any were added during processing
     if (eventQueue.length > 0) {
       setTimeout(processQueue, 100)
     }
@@ -45,7 +42,7 @@ const sendSingleEvent = async (data: TrackingEventData, retries = 3): Promise<vo
       }
 
       const response = await axiosInstance.post('/tracking', data, {
-        timeout: 5000 // 5 second timeout
+        timeout: 5000
       })
 
       if (response.status === 200) {
@@ -56,11 +53,9 @@ const sendSingleEvent = async (data: TrackingEventData, retries = 3): Promise<vo
 
       if (i === retries - 1) {
         console.error('Max retries reached, event dropped:', data.eventName)
-        // Could store failed events in localStorage for retry later
         storeFailedEvent(data)
       }
 
-      // Exponential backoff
       if (i < retries - 1) {
         await new Promise((resolve) => setTimeout(resolve, Math.pow(2, i) * 1000))
       }
@@ -74,7 +69,6 @@ const storeFailedEvent = (event: TrackingEventData) => {
 
     failedEvents.push({ ...event, timestamp: Date.now() })
 
-    // Keep only last 50 failed events
     if (failedEvents.length > 50) {
       failedEvents.splice(0, failedEvents.length - 50)
     }

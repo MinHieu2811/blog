@@ -3,7 +3,7 @@ import React from 'react'
 
 const Footer = () => {
   return (
-    <div className="bg-[#05050e66] border-t border-[#202020] mt-10">
+    <div className="bg-background/40 border-t border-border mt-10">
       <div className="container justify-center items-center p-4 max-w-6xl m-auto flex flex-wrap gap-4">
         <Link href="/">
           <span className="mr-5">About</span>

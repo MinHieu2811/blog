@@ -164,7 +164,7 @@ const SkyBackground = (props: SkyBackgroundProps) => {
   const isHome = router?.pathname === '/'
 
   return (
-    <div className={`relative overflow-hidden bg-slate-400 ${props?.className ?? ''}`}>
+    <div className={`relative overflow-hidden bg-sky-primary ${props?.className ?? ''}`}>
       <div className={`${isHome ? 'h-[456px]' : 'h-[156px]'}`}>{isHome && <Sun />}</div>
 
       <div className="upper-sky absolute bottom-[-40px] left-[-120px] w-full z-0">

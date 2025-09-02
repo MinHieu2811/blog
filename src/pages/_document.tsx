@@ -1,8 +1,15 @@
 import { Html, Head, Main, NextScript } from 'next/document'
+import { getServerSideTheme } from '@/stores/themeStore'
 
-export default function Document() {
+interface DocumentProps {
+  cookies?: string
+}
+
+export default function Document({ cookies }: DocumentProps) {
+  const theme = getServerSideTheme(cookies)
+
   return (
-    <Html lang="en">
+    <Html lang="en" className={theme}>
       <Head>
         <meta content="Blog about technology, programming, and other topics" name="description" />
         <meta content="blog, technology, programming, other topics" name="keywords" />
@@ -17,6 +24,24 @@ export default function Document() {
 
         <link href="/favicon.ico" rel="icon" />
         <link as="image" href="/dog.glb" rel="preload" />
+        
+        {/* Theme script to prevent flash */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var theme = '${theme}';
+                  if (theme === 'dark') {
+                    document.documentElement.classList.add('dark');
+                  } else {
+                    document.documentElement.classList.remove('dark');
+                  }
+                } catch (e) {}
+              })();
+            `,
+          }}
+        />
       </Head>
       <body className="antialiased">
         <Main />
@@ -24,4 +49,12 @@ export default function Document() {
       </body>
     </Html>
   )
+}
+
+Document.getInitialProps = async (ctx) => {
+  const initialProps = await ctx.defaultGetInitialProps(ctx)
+  return {
+    ...initialProps,
+    cookies: ctx.req?.headers.cookie || '',
+  }
 }

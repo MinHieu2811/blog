@@ -30,7 +30,7 @@ type BlogListItemProps = Post & {
 const BlogListItem = ({ className, slug, title, description }: BlogListItemProps) => {
   const router = useRouter()
   const handleReadMore = useCallback(() => {
-    router.push(`/blogs/${slug}`)
+    router.push(`/${slug}`)
   }, [slug])
 
   return (
